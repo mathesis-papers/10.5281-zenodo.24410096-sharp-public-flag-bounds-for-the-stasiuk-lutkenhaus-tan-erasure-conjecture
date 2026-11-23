@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24410096",
     "current_version": 3,
-    "doi": null,
+    "doi": "10.5281/zenodo.24410097",
     "lean_source": {
       "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
       "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S3/Quantum/Foundation/StasiukLutkenhausTanErrorStateErasureRefutation.lean"
