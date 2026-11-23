@@ -1,0 +1,15 @@
+{
+  "id": "stasiuk-lutkenhaus-tan-error-state-erasure",
+  "revision": 3,
+  "problem_ids": ["stasiuk-lutkenhaus-tan-error-state-erasure"],
+  "topic": "Operational error-state erasure conjecture after Theorem 2, Section III A, page 5 of arXiv:2212.06975v3",
+  "title": "Sharp public-flag bounds for the Stasiuk–Lütkenhaus–Tan erasure conjecture",
+  "creators": [
+    {"name": "Ma, Haobo", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Zhang, Wenlin", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "For the unnumbered operational conjecture after Theorem 2, Section III A, p. 5 of Stasiuk–Lütkenhaus–Tan (arXiv:2212.06975v3), we give sharp public-flag erasure bounds and an elementary proof of the unflagged nondisturbance consequence of Koashi–Imoto (2002). A Bell-violating three-qubit witness prevents every joint channel from equating the error states while fixing both correct states. For a real qubit family, the minimum residual error-state trace distance under exact preservation is sqrt(1-s^2) abs(cos(2 theta)); an explicit random-unitary channel attains it. At the rational witness this minimum is 399760004/500100005, whereas allowing disturbance gives the tradeoff lower bound 38004/50005 for total disturbance plus residual distance. We also construct a Chernoff-preserving measurement for this family and state the orthogonal-record sufficient condition with its earlier QKD antecedents. These are statements about operations on a fixed realization, not replacement attacks with the same observed correlations.",
+  "summary": "An explicit Bell-violating three-qubit preparation disproves universal exact local error-state erasure with the entire public flag retained. Complete written proofs give the sharp residual distance and attaining channel for the real qubit family, an elementary unflagged nondisturbance proof, a Chernoff-preserving measurement, the approximate-disturbance tradeoff and an orthogonal-record sufficient condition. The pinned Lean declaration covers the original rational obstruction; an exact rational checker also covers the attaining channel.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S3/Quantum/Foundation/StasiukLutkenhausTanErrorStateErasureRefutation.lean"
+}

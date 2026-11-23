@@ -1,0 +1,66 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 92878,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "d5184d99895c1d967735818e0a0c01317a0459d6d2f50f37a1b6e4c59261d847",
+      "sha256": "d5184d99895c1d967735818e0a0c01317a0459d6d2f50f37a1b6e4c59261d847"
+    },
+    "source": {
+      "bytes": 16150,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "ebbef827aaf22e0bb632965e39e860b095a3c3f5fb57ad8daa0ab363b7880972",
+      "sha256": "ebbef827aaf22e0bb632965e39e860b095a3c3f5fb57ad8daa0ab363b7880972"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For the unnumbered operational conjecture after Theorem 2, Section III A, p. 5 of Stasiuk–Lütkenhaus–Tan (arXiv:2212.06975v3), we give sharp public-flag erasure bounds and an elementary proof of the unflagged nondisturbance consequence of Koashi–Imoto (2002). A Bell-violating three-qubit witness prevents every joint channel from equating the error states while fixing both correct states. For a real qubit family, the minimum residual error-state trace distance under exact preservation is sqrt(1-s^2) abs(cos(2 theta)); an explicit random-unitary channel attains it. At the rational witness this minimum is 399760004/500100005, whereas allowing disturbance gives the tradeoff lower bound 38004/50005 for total disturbance plus residual distance. We also construct a Chernoff-preserving measurement for this family and state the orthogonal-record sufficient condition with its earlier QKD antecedents. These are statements about operations on a fixed realization, not replacement attacks with the same observed correlations.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "lean_source": {
+      "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S3/Quantum/Foundation/StasiukLutkenhausTanErrorStateErasureRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 92878,
+      "sha256": "d5184d99895c1d967735818e0a0c01317a0459d6d2f50f37a1b6e4c59261d847",
+      "url": "/api/v1/collected-papers/stasiuk-lutkenhaus-tan-error-state-erasure/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-23T03:42:30.846414268Z",
+    "record": "stasiuk-lutkenhaus-tan-error-state-erasure",
+    "repository_name": "stasiuk-lutkenhaus-tan-error-state-erasure",
+    "source": {
+      "bytes": 16150,
+      "sha256": "ebbef827aaf22e0bb632965e39e860b095a3c3f5fb57ad8daa0ab363b7880972",
+      "url": "/api/v1/collected-papers/stasiuk-lutkenhaus-tan-error-state-erasure/files/source?version=3"
+    },
+    "title": "Sharp public-flag bounds for the Stasiuk–Lütkenhaus–Tan erasure conjecture",
+    "versions": [
+      {
+        "previous_version": null,
+        "published_on": "2026-11-23T03:42:30.846414268Z",
+        "revision": "3",
+        "version": 3
+      }
+    ],
+    "work": "stasiuk-lutkenhaus-tan-error-state-erasure"
+  }
+}

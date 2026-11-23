@@ -1,0 +1,48 @@
+{
+  "status": "all exact identities satisfied",
+  "arithmetic": "Python fractions.Fraction; rational matrix equalities",
+  "state_dimensions": {
+    "E": 2,
+    "T": 2,
+    "ET": 4,
+    "ABE": 8
+  },
+  "positive_key_probabilities": [
+    "8/25",
+    "9/50",
+    "9/50",
+    "8/25"
+  ],
+  "four_flagged_states_distinct": true,
+  "positive_density_certificates": "Each state is a half-sum of two orthogonal rank-one projectors.",
+  "squared_difference_coefficients": [
+    "4/25",
+    "10000/100020001",
+    "10000/100020001",
+    "4/25"
+  ],
+  "trace_distances": {
+    "correct_pair": "4/5",
+    "correct_to_error": "200/10001"
+  },
+  "disturbance_bound": "38004/50005",
+  "sharp_residual_under_exact_preservation": "399760004/500100005",
+  "attaining_channel": "Half identity plus half conjugation by W tensor X; both correct states fixed.",
+  "theta_pi_over_four_exact_flagged_erasure": true,
+  "unflagged_residual_under_exact_preservation": "4/5",
+  "chernoff_preserving_measurement_distributions": [
+    [
+      "1",
+      "0"
+    ],
+    [
+      "9/25",
+      "16/25"
+    ]
+  ],
+  "Q": "9/25",
+  "QBER": "9/25",
+  "QBER_over_one_minus_QBER": "9/16",
+  "CHSH_squared_minus_4": "1404572848708644/976757822265625",
+  "scope": "Finite witness and attaining-channel identities; arbitrary-channel lower bounds and parameter-family proofs are in note.tex."
+}

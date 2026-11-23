@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Sharp public-flag bounds for the Stasiuk--L\"utkenhaus--Tan erasure conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{12 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the unnumbered operational conjecture after Theorem 2, Section III A,
+p.~5 of Stasiuk--L\"utkenhaus--Tan (arXiv:2212.06975v3), we give sharp
+public-flag erasure bounds and an elementary proof of the unflagged
+nondisturbance consequence of Koashi--Imoto (2002).
+A Bell-violating three-qubit witness prevents every joint channel from
+equating the error states while fixing both correct states.
+For a real qubit family, the minimum residual error-state trace distance
+under exact preservation is $\sqrt{1-s^2}|\cos 2\theta|$; an explicit
+random-unitary channel attains it. At the rational witness this minimum
+is $399760004/500100005$, whereas allowing disturbance gives the tradeoff
+lower bound $38004/50005$ for total disturbance plus residual distance.
+We also construct a Chernoff-preserving measurement for this family and
+state the orthogonal-record sufficient condition with its earlier QKD
+antecedents. These are statements about operations on a fixed realization,
+not replacement attacks with the same observed correlations.
+\end{abstract}
+\noindent\small License: Creative Commons Attribution 4.0 International (CC BY 4.0).\normalsize
+
+\section{The operational assertion}
+The conjecture following Theorem 2 of Stasiuk--L\"utkenhaus--Tan
+\cite[Sec.~III A, p.~5]{SLT} proposes that ``Eve can indeed always perform an
+operation on her side-information'' that erases the distinction
+between error events without disturbing her two correct-event states.
+We disprove this operation by a trace-distance obstruction, retain the
+public flag, and realize the witness by binary key measurements with
+strictly positive, balanced outcome probabilities.
+
+Write $E$ for Eve's finite-dimensional quantum system and $T$ for a public
+classical bit, represented by orthogonal unit vectors $\ket0,\ket1$.
+A density operator is a positive semidefinite operator of trace one.
+For bits $a,b$, let $\sigma_{ab}$ be Eve's normalized conditional state
+before public symmetrization, and put $\bar a=1-a$.
+The states in Eq.~(6) of \cite{SLT} are
+\begin{equation}\label{eq:flag}
+ \rho_{ab}=\tfrac12\sigma_{ab}\otimes\proj0
+             +\tfrac12\sigma_{\bar a\bar b}\otimes\proj1.
+\end{equation}
+For the preparations below, $p_{ab}=p_{\bar a\bar b}>0$, so both
+conditional public-bit weights really are $1/2$.
+The assertion requires one completely positive trace-preserving (CPTP)
+map $\Lambda$ on $ET$ satisfying simultaneously
+\begin{equation}\label{eq:assertion}
+ \Lambda(\rho_{00})=\rho_{00},\qquad
+ \Lambda(\rho_{11})=\rho_{11},\qquad
+ \Lambda(\rho_{01})=\Lambda(\rho_{10}).
+\end{equation}
+It does not give Eve the inaccessible outcomes $a,b$ as additional inputs.
+No block-preservation restriction on $\Lambda$ is imposed.
+
+Theorem 2 in \cite{SLT} assumes $\rho_{01}=\rho_{10}$ and a Chernoff
+inequality; that theorem is distinct from the subsequent conjectured
+operation. The related necessary-condition discussion of Hahn and Tan
+\cite[Sec.~II C, Proposition 3]{HT} also identifies the difficulty of erasing
+information selectively without an error-event record. Bae and Ac\'in
+\cite[Sec.~IV B, Eqs.~(28)--(33)]{BA} use an orthogonal equal/different
+record in a device-dependent setting. Earlier instances occur in
+Kaszlikowski et al.\ (2003) \cite[p.~2, after Eq.~(4)]{KLLKE} and
+Ac\'in et al.\ (2004) \cite[Secs.~III--IV, Eqs.~(8), (15)]{ABBBMM}.
+Their restricted sector measurements and classical degradation motivate
+the arbitrary-target CPTP construction in Section~\ref{sec:record}.
+For unflagged pure states, the obstruction is a standard consequence
+of nondisturbance theory \cite[Theorem~3, Eq.~(103)]{KI}; we include its
+short qubit proof below.
+Recent entropy bounds of Bhavsar, Moon and Bae
+\cite[Sec.~IV, Eqs.~(15)--(16)]{BMB} concern asymptotic key-rate ratios.
+Their general limiting bound does not assert a nonpositive key rate at
+every finite block length, and their coherently symmetrized replacement
+in Supplement~SV.2 does not fix the original mixed $ET$ states separately.
+Hahn, Tan and Brown \cite[Sec.~5.2, Eqs.~(130)--(139)]{HTB} give later
+progress on direct Chernoff bounds. These results concern different
+assertions from the operation in \eqref{eq:assertion}.
+
+\section{A channel obstruction and an exact witness}
+For density operators define the trace distance
+$D(\rho,\omega)=\frac12\norm{\rho-\omega}_1$, where
+$\norm H_1=\Tr\sqrt{H^\dagger H}$.
+It is contractive under CPTP maps \cite[Corollary~3.40]{Watrous}.
+For completeness, if $H=H_+-H_-$
+is the positive/negative spectral decomposition of a Hermitian operator,
+positivity and trace preservation give
+$\norm{\Lambda H}_1\leq\Tr\Lambda H_++\Tr\Lambda H_-=\norm H_1$.
+Apply this to $H=\rho-\omega$.
+
+\begin{proposition}\label{prop:bound}
+For any four density operators $\tau_0,\tau_1,\eta_0,\eta_1$ and any
+CPTP map $\Lambda$ on their common space,
+\begin{align}\label{eq:bound}
+ &D(\tau_0,\Lambda\tau_0)+D(\tau_1,\Lambda\tau_1)
+       +D(\Lambda\eta_0,\Lambda\eta_1)\notag\\
+ &\hspace{1cm}\geq
+ D(\tau_0,\tau_1)-D(\tau_0,\eta_0)-D(\tau_1,\eta_1).
+\end{align}
+\end{proposition}
+\begin{proof}
+Use the triangle inequality along
+$\tau_0,\Lambda\tau_0,\Lambda\eta_0,\Lambda\eta_1,
+\Lambda\tau_1,\tau_1$.
+The two intervening distances
+$D(\Lambda\tau_0,\Lambda\eta_0)$ and
+$D(\Lambda\eta_1,\Lambda\tau_1)$ are at most their input distances
+by contractivity. Subtract these upper bounds.
+\end{proof}
+
+Take $E=\mathbb C^2$ and define real unit vectors and a rotation by
+\begin{equation}\label{eq:rational}
+ e_0=\begin{pmatrix}1\\0\end{pmatrix},\quad
+ e_1=\begin{pmatrix}3/5\\4/5\end{pmatrix},\quad
+ R=\frac1{10001}\begin{pmatrix}9999&-200\\200&9999\end{pmatrix}.
+\end{equation}
+For a unit vector $v$, write $P_v=vv^\dagger$, and set
+\begin{align}\label{eq:four}
+ \tau_0&=\tfrac12(P_{e_0}\otimes\proj0+P_{e_1}\otimes\proj1),&
+ \tau_1&=\tfrac12(P_{e_1}\otimes\proj0+P_{e_0}\otimes\proj1),\notag\\
+ \eta_j&=(R\otimes I_T)\tau_j(R^\dagger\otimes I_T),\quad j=0,1.
+\end{align}
+These are Eq.~\eqref{eq:flag} with raw projectors
+$\sigma_{00}=P_{e_0}$, $\sigma_{11}=P_{e_1}$,
+$\sigma_{01}=P_{Re_0}$ and $\sigma_{10}=P_{Re_1}$, respectively.
+
+\begin{theorem}\label{thm:witness}
+For the four states in \eqref{eq:four}, every CPTP map on $ET$ satisfies
+\begin{equation}\label{eq:delta}
+ D(\tau_0,\Lambda\tau_0)+D(\tau_1,\Lambda\tau_1)
+ +D(\Lambda\eta_0,\Lambda\eta_1)\geq\frac{38004}{50005}.
+\end{equation}
+Consequently \eqref{eq:assertion} is impossible for these states.
+\end{theorem}
+\begin{proof}
+For unit vectors in $\mathbb C^2$, $P_u-P_v$ is Hermitian with trace
+zero and $\Tr((P_u-P_v)^2)=2(1-|u^\dagger v|^2)$, hence its eigenvalues
+are $\pm\sqrt{1-|u^\dagger v|^2}$.
+Thus $D(P_u,P_v)=\sqrt{1-|u^\dagger v|^2}$.
+The trace norm of an orthogonal direct sum is the sum of the block trace
+norms. Since $e_0^\dagger e_1=3/5$, while
+$e_j^\dagger Re_j=9999/10001$ for both $j$, it follows that
+\begin{equation}\label{eq:distances}
+ D(\tau_0,\tau_1)=\frac45,\qquad
+ D(\tau_j,\eta_j)=\frac{200}{10001}.
+\end{equation}
+Proposition~\ref{prop:bound} gives
+$4/5-400/10001=38004/50005>0$.
+The three terms on the left would all vanish in \eqref{eq:assertion}.
+\end{proof}
+
+\begin{corollary}\label{cor:tradeoff}
+If $\Lambda\eta_0=\Lambda\eta_1$, then at least one correct state
+has disturbance at least $19002/50005$.
+If both correct-state disturbances are at most $\alpha\geq0$, the
+residual error-state distance is at least $38004/50005-2\alpha$.
+\end{corollary}
+\begin{proof}
+Set the third term of \eqref{eq:delta} to zero for the first assertion,
+and bound the first two terms by $2\alpha$ for the second.
+\end{proof}
+
+\section{Physical preparation, Chernoff coefficient and Bell violation}
+The same construction belongs to a parameter family. Let
+$0<s<1$, $t=\sqrt{1-s^2}$, $0<\epsilon<1/2$,
+$a=\sqrt{1-\epsilon}$ and $b=\sqrt\epsilon$.
+Replace $e_1$ by $(s,t)^{\mathsf T}$ and $R$ by the plane rotation
+$R_\theta$ with rows $(\cos\theta,-\sin\theta)$,
+$(\sin\theta,\cos\theta)$.
+In tensor order $A,B,E$, prepare
+\begin{equation}\label{eq:psi}
+ \ket{\Psi_\theta}=\frac1{\sqrt2}
+ \left(a\ket{00}e_0+b\ket{01}R_\theta e_0
+      -b\ket{10}R_\theta e_1+a\ket{11}e_1\right).
+\end{equation}
+The four $AB$ basis vectors are orthogonal, so the squared norm is
+$a^2+b^2=1$. Measuring $A$ and $B$ in their computational bases gives
+probabilities $(1-\epsilon)/2,\epsilon/2,\epsilon/2,(1-\epsilon)/2$
+in order $00,01,10,11$ and precisely the four raw projectors above.
+The sign on the $10$ component disappears on conditioning.
+All probabilities are positive and paired probabilities are equal.
+Consequently a fair public bit gives exactly \eqref{eq:flag}.
+The general lower bound is
+\begin{equation}\label{eq:family}
+ D(\tau_0,\Lambda\tau_0)+D(\tau_1,\Lambda\tau_1)
+ +D(\Lambda\eta_0,\Lambda\eta_1)\geq t-2|\sin\theta|.
+\end{equation}
+Indeed, the distance calculation in the preceding proof gives
+$D(\tau_0,\tau_1)=t$ and $D(\tau_j,\eta_j)=|\sin\theta|$.
+For $0<\theta<\pi/2$ and $2\sin\theta<t$, the four flagged states
+are distinct: both close pairs have positive distance $\sin\theta$,
+the two same-type pairs have distance $t$, and the two cross pairs
+have distance at least $t-\sin\theta>0$ by the triangle inequality.
+
+The non-logarithmic quantum Chernoff divergence of \cite{SLT} is
+\begin{equation}\label{eq:chernoff}
+ Q(\rho,\omega)=\inf_{0<u<1}\Tr(\rho^u\omega^{1-u}).
+\end{equation}
+Here $2\tau_j$ is a projection of rank two, so
+$\tau_j^u=2^{-u}(2\tau_j)$ for $u>0$. Direct block multiplication
+therefore gives, for every $0<u<1$,
+$\Tr(\tau_0^u\tau_1^{1-u})=s^2$, and $Q(\tau_0,\tau_1)=s^2$.
+Thus choosing $s^2/(1+s^2)<\epsilon<1/2$ puts the family strictly
+in the region $Q<\epsilon/(1-\epsilon)$.
+For general symmetric inputs, Hahn--Tan--Brown
+\cite[Sec.~5.2, Eqs.~(130)--(139)]{HTB} identify this flagged Chernoff
+coefficient with the raw pretty-good fidelity
+$\Tr(\sqrt{\sigma_{00}}\sqrt{\sigma_{11}})$; for our pure projectors
+this also gives $s^2$.
+
+\begin{corollary}\label{cor:measurement}
+For the correct states of this family, the two-outcome measurement
+$\{\Pi_0,I-\Pi_0\}$, with $\Pi_0=2\tau_0$, preserves the Chernoff
+coefficient: its two distributions have classical Chernoff coefficient $s^2$.
+\end{corollary}
+\begin{proof}
+The operator $\Pi_0$ is the support projection of $\tau_0$.
+The distributions are $(1,0)$ and $(s^2,1-s^2)$ because
+$\Tr(\Pi_0\tau_1)=s^2$. For $0<u<1$, their Chernoff expression is
+$s^{2(1-u)}$, whose infimum is $s^2$ as $u\downarrow0$.
+\end{proof}
+This answers the measurement-existence question of \cite[Sec.~IV, p.~8]{SLT}
+for this family; the question for arbitrary mixed correct states is separate.
+
+For clarity, Bell violation can also be checked within this family.
+Let $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
+$Z=\operatorname{diag}(1,-1)$ and
+$U=\left(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\right)$.
+Alice uses $A_0=Z,A_1=X$; Bob uses $B_0=Z$ for the key and
+\[
+ B_1=\frac{U(Z+sX)U^\dagger}{\sqrt{1+s^2}},\qquad
+ B_2=\frac{U(Z-sX)U^\dagger}{\sqrt{1+s^2}}
+\]
+for tests. These observables are Hermitian and square to the identity
+because $X^2=Z^2=I$ and $XZ+ZX=0$.
+Writing $\langle M\otimes N\rangle$ for expectation in
+\eqref{eq:psi}, with identity on $E$, direct expansion yields
+\begin{align*}
+ \langle Z\otimes Z\rangle&=a^2-b^2,&
+ \langle Z\otimes X\rangle&=2ab\cos\theta,\\
+ \langle X\otimes Z\rangle&=-2abs\cos\theta,&
+ \langle X\otimes X\rangle&=s(a^2-b^2).
+\end{align*}
+For example, the $Z\otimes X$ expectation is the difference between
+the $00$--$01$ and $10$--$11$ interference terms, each contributing
+$ab\cos\theta$; the $X\otimes Z$ terms instead contribute
+$-abs\cos\theta$ each. The $X\otimes X$ terms are
+$a^2e_0^{\mathsf T}e_1-b^2(R_\theta e_0)^{\mathsf T}R_\theta e_1$.
+Using $UZU^\dagger=(a^2-b^2)Z+2abX$ and
+$UXU^\dagger=(a^2-b^2)X-2abZ$ gives the CHSH expression
+\begin{align}\label{eq:chsh}
+ S&=\langle Z\otimes(B_1+B_2)+X\otimes(B_1-B_2)\rangle\notag\\
+  &=2\sqrt{1+s^2}\left[1-4\epsilon(1-\epsilon)(1-\cos\theta)\right].
+\end{align}
+Its local bound is $2$: for deterministic outcomes, exactly one of
+$B_1+B_2,B_1-B_2$ is zero and the other has magnitude $2$;
+convex combinations preserve the bound.
+At $\theta=0$ the value in \eqref{eq:chsh} exceeds $2$.
+Continuity supplies positive $\theta$ for which both $S>2$ and
+$2\sin\theta<t$ hold. This proves that the obstruction persists
+on a nonempty open parameter region with Bell violation.
+
+For the rational instance \eqref{eq:rational}, take $a=4/5$, $b=3/5$,
+$s=3/5$, $t=4/5$, $\cos\theta=9999/10001$, $\sin\theta=200/10001$.
+Then
+\begin{align*}
+ (p_{00},p_{01},p_{10},p_{11})&=(8/25,9/50,9/50,8/25),\\
+ Q=9/25&<9/16=\epsilon/(1-\epsilon),\qquad \epsilon=9/25,\\
+ S&=\frac{2\sqrt{34}}5\left(1-\frac{1152}{6250625}\right),\\
+ S^2-4&=\frac{1404572848708644}{976757822265625}>0.
+\end{align*}
+These facts do not assert a positive key rate: Theorem 2 of \cite{SLT}
+requires the additional equal-error-state premise. Replacing the entire
+attack by a different realization preserving the observed correlations
+is also a separate question.
+
+\section{Sharp residual distance under exact preservation}
+\begin{theorem}\label{thm:sharp}
+For $0<s<1$, $t=\sqrt{1-s^2}$ and any real $\theta$, form the four
+flagged states as above. Among all CPTP maps on $ET$ satisfying
+$\Lambda\tau_j=\tau_j$ for $j=0,1$, the minimum of
+$D(\Lambda\eta_0,\Lambda\eta_1)$ is
+\begin{equation}\label{eq:sharp}
+ t|\cos 2\theta|.
+\end{equation}
+Thus exact erasure with exact preservation in this family is possible
+if and only if $\cos 2\theta=0$.
+\end{theorem}
+\begin{proof}
+Use the Pauli matrices $X,Z$ defined above and set
+\[
+ N=tZ-sX,\qquad W=sZ+tX,\qquad H=N\otimes Z_T.
+\]
+They obey $N^2=W^2=I$, $NW=-WN$, and $H^2=I_{ET}$.
+Direct subtraction gives
+\[
+ G:=\tau_0-\tau_1=\tfrac t2 H,\qquad
+ \eta_0-\eta_1=\tfrac t2
+  (\cos 2\theta\,N+\sin 2\theta\,W)\otimes Z_T.
+\]
+Indeed, $P_{e_0}-P_{e_1}=tN$ and
+$R_\theta N R_\theta^\dagger=\cos 2\theta\,N+\sin 2\theta\,W$.
+
+Let $\Lambda^*$ be the adjoint for the trace pairing, so that
+$\Tr(A\Lambda B)=\Tr((\Lambda^*A)B)$. It is positive and unital.
+Since $-I\leq H\leq I$, the Hermitian operator $K=\Lambda^*H$
+satisfies $-I\leq K\leq I$ and $\Tr K^2\leq4$.
+Exact preservation gives $\Lambda G=G$, and therefore
+$\Tr(HK)=\Tr(H^2)=4$ since $t>0$.
+Consequently
+$\Tr((K-H)^2)=\Tr K^2+4-2\Tr(HK)\leq0$.
+The left side is a squared Hilbert--Schmidt norm, so $K=H$.
+For a Hermitian operator $J$, the spectral decomposition and
+$-I\leq H\leq I$ give $|\Tr(HJ)|\leq\norm J_1$. Hence
+\[
+ D(\Lambda\eta_0,\Lambda\eta_1)
+ \geq\tfrac12|\Tr(H\Lambda(\eta_0-\eta_1))|
+ =\tfrac12|\Tr(H(\eta_0-\eta_1))|
+ =t|\cos 2\theta|.
+\]
+Here $\Tr N^2=2$ and $\Tr NW=0$ evaluate the last trace.
+
+For attainment, $We_0=e_1$, $We_1=e_0$, and the unitary
+$V=W\otimes X_T$ fixes both $\tau_j$ by conjugation.
+The channel $\Lambda_\star(B)=(B+VBV^\dagger)/2$ is CPTP.
+Conjugation by $V$ fixes $N\otimes Z_T$ and negates $W\otimes Z_T$.
+Thus
+$\Lambda_\star(\eta_0-\eta_1)=\tfrac t2\cos 2\theta\,H$,
+whose trace norm is $2t|\cos 2\theta|$. This attains the lower bound.
+\end{proof}
+For \eqref{eq:rational}, this sharp residual is
+\[
+ \frac45\frac{9999^2-200^2}{10001^2}
+ =\frac{399760004}{500100005}.
+\]
+It strengthens the exact-preservation specialization of
+\eqref{eq:delta}; the latter also controls channels that disturb the
+correct states. The family criterion in Theorem~\ref{thm:sharp} is a
+replacement statement for this family, not a universal erasure operation.
+
+\begin{corollary}[Unflagged nondisturbance]\label{cor:unflagged}
+Every qubit CPTP map fixing $P_{e_0}$ and $P_{e_1}$ is the identity.
+It leaves the unflagged error-pair distance exactly $t$, for every
+$\theta$. In particular the rational instance has residual distance $4/5$.
+\end{corollary}
+\begin{proof}
+This is the two-pure-state consequence of Koashi--Imoto nondisturbance
+\cite{KI}. Here is an elementary proof. Let $K_l$ be Kraus operators.
+Since each fixed output is pure, $K_le_0=\alpha_le_0$ and
+$K_le_1=\beta_le_1$. Trace preservation gives
+$\sum_l|\alpha_l|^2=\sum_l|\beta_l|^2=1$ and
+$s=s\sum_l\overline{\alpha_l}\beta_l$. Because $s>0$, the two
+unit coefficient vectors have inner product one and are equal.
+The vectors $e_0,e_1$ span the qubit, so every $K_l=\alpha_l I$.
+The channel is the identity. Rotation preserves
+$D(P_{e_0},P_{e_1})=t$, proving the error-pair assertion.
+\end{proof}
+At $\cos2\theta=0$ the flagged family admits exact erasure, while
+the unflagged pair still does not. The public flag can therefore enlarge
+the feasible operations even though it does not guarantee erasure.
+For approximate preservation, Proposition~\ref{prop:bound} also gives
+the unflagged rational tradeoff $38004/50005$.
+
+\section{An orthogonal error record}\label{sec:record}
+\begin{proposition}\label{prop:record}
+Suppose a projection $P$ satisfies
+$P\tau_jP=\tau_j$ and $(I-P)\eta_j(I-P)=\eta_j$ for $j=0,1$.
+Then a CPTP map fixes both $\tau_j$ and sends both $\eta_j$ to any
+chosen common density operator $\omega$.
+\end{proposition}
+\begin{proof}
+Take $\Lambda(H)=PHP+\Tr((I-P)H)\omega$.
+If $\omega=\sum_k w_k\proj{v_k}$ and $\{f_l\}$ is an orthonormal
+basis of the range of $I-P$, Kraus operators are $P$ and
+$\sqrt{w_k}\ket{v_k}\bra{f_l}$.
+Their adjoint products sum to $P+(I-P)=I$, proving complete positivity
+and trace preservation. Substitution gives the asserted actions.
+\end{proof}
+Thus an orthogonal correct/error record suffices; the public flip bit
+alone need not provide one. This identifies a concrete sufficient
+hypothesis, rather than a universal erasure operation.
+
+\section{Coverage and verification}
+The pinned Lean declaration
+\texttt{StasiukLutkenhausTanErrorStateErasureRefutation.result}
+establishes $\neg\texttt{claim}$, where \texttt{claim} quantifies every
+finite dimension and four density states and requests a single joint
+$ET$ channel satisfying \eqref{eq:assertion}.
+In the same file, \texttt{disturbance\_bound} proves
+\eqref{eq:delta} for the rational instance; the helpers
+\texttt{correct\_distance} and \texttt{perturbation\_distance} give
+\eqref{eq:distances}. The complete source is
+\href{https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S3/Quantum/Foundation/StasiukLutkenhausTanErrorStateErasureRefutation.lean}{the pinned .lean file}.
+The physical preparation, general parameter family, Chernoff-preserving
+measurement, Bell calculation, sharp minimum and attaining channel,
+unflagged nondisturbance and orthogonal-record construction have the
+written proofs above; these are not additional statements of that Lean file.
+The accompanying \texttt{verify.py} checks the rational witness matrices,
+probabilities, scalar identities and the attaining channel's exact actions.
+
+\begingroup\small
+\begin{longtable}{@{}p{0.47\linewidth}p{0.46\linewidth}@{}}\toprule
+Source item & Mathematical coverage\\\midrule
+\endhead
+\cite{SLT}, Sec.~III A, after Theorem 2, p.~5: one-operation erasure
+& Refuted by an explicit counterexample; Theorem~\ref{thm:witness}.\\[3pt]
+Exact erasure criterion and sharp minimum for the rotated qubit family
+& Not posed in the source; proved in Theorem~\ref{thm:sharp}, including
+an attaining channel.\\[3pt]
+The corresponding universal operation without the public flag
+& Not asserted in the source; fails for the displayed pure projectors.
+Reproved via Koashi--Imoto (2002); Corollary~\ref{cor:unflagged}.\\[3pt]
+Approximate erasure with separate preservation errors
+& Not posed; quantitative obstruction proved in
+Proposition~\ref{prop:bound} and Corollary~\ref{cor:tradeoff}.\\[3pt]
+\cite{SLT}, Sec.~IV, p.~8: a measurement leaving $Q$ invariant
+& General question not covered; Corollary~\ref{cor:measurement}
+constructs such a measurement for this family.\\[3pt]
+Orthogonal equal/different records:
+\cite{KLLKE}, p.~2; \cite{ABBBMM}, Eq.~(15); \cite{BA}, Sec.~IV B
+& Prior restricted mechanisms cited in date order (2003, 2004, 2006).
+Proposition~\ref{prop:record} gives an arbitrary-target channel.\\[3pt]
+\cite{SLT}, Theorems 1 and 2; Lemma 1
+& Prior proofs cited; original hypotheses retained.\\[3pt]
+\cite{SLT}, Sec.~III A, p.~5 and Sec.~IV, p.~8:
+replacement attacks and converse security without symmetrization
+& Not covered. Failure of an operation on a fixed realization does not
+exclude another realization with the same correlations.\\[3pt]
+\cite{SLT}, Sec.~IV: tight Chernoff bounds and block-size questions
+& Later progress: \cite{HTB}, Sec.~5.2 (2024), and \cite{BMB},
+Sec.~IV (2026), cited. General dimension-independent block-size
+control is not supplied by this obstruction.\\[3pt]
+\cite{BMB}, Eq.~(15) and Supplement~SV.2, Corollary~1
+& Prior asymptotic ratio bounds cited; not a proof of the operational
+conjecture or a converse at every finite block length.\\[3pt]
+\cite{SLT}, Sec.~IV: detection loss, further preprocessing,
+other distillation protocols and coherent attacks
+& Not covered.\\\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{thebibliography}{10}
+\bibitem{SLT} M.~Stasiuk, N.~L\"utkenhaus and E.~Y.-Z.~Tan,
+Quantum Chernoff divergence in advantage distillation for quantum key
+distribution and device-independent quantum key distribution,
+\emph{Physical Review A} \textbf{111}, 022631 (2025).
+\href{https://doi.org/10.1103/PhysRevA.111.022631}{doi:10.1103/PhysRevA.111.022631}.
+The conjecture and equation locators here refer to
+\href{https://arxiv.org/abs/2212.06975v3}{arXiv:2212.06975v3}, 9 March 2025.
+\bibitem{HT} T.~Hahn and E.~Y.-Z.~Tan,
+Fidelity bounds for device-independent advantage distillation,
+\emph{npj Quantum Information} \textbf{8}, 145 (2022).
+\href{https://doi.org/10.1038/s41534-022-00635-y}{doi:10.1038/s41534-022-00635-y}.
+Section locators refer to
+\href{https://arxiv.org/abs/2105.03213v3}{arXiv:2105.03213v3}.
+\bibitem{BA} J.~Bae and A.~Ac\'in,
+Key distillation from quantum channels using two-way communication protocols,
+\emph{Physical Review A} \textbf{75}, 012334 (2007).
+\href{https://doi.org/10.1103/PhysRevA.75.012334}{doi:10.1103/PhysRevA.75.012334};
+\href{https://arxiv.org/abs/quant-ph/0610048v1}{arXiv:quant-ph/0610048v1}
+(the section and equation locators used here).
+\bibitem{BMB} R.~Bhavsar, J.~Moon and J.~Bae,
+Entropy Bounds via Hypothesis Testing and their Applications to Two-Way Key
+Distillation in Quantum Cryptography,
+\href{https://arxiv.org/abs/2602.05870v2}{arXiv:2602.05870v2},
+submitted 29 October 2026 (document dated 30 October 2026);
+first version 5 February 2026.
+\bibitem{KI} M.~Koashi and N.~Imoto,
+Operations that do not disturb partially known quantum states,
+\emph{Physical Review A} \textbf{66}, 022318 (2002).
+\href{https://doi.org/10.1103/PhysRevA.66.022318}{doi:10.1103/PhysRevA.66.022318}.
+Locators refer to \href{https://arxiv.org/abs/quant-ph/0101144v2}{arXiv:quant-ph/0101144v2},
+17 January 2002; first version 31 January 2001.
+\bibitem{KLLKE} D.~Kaszlikowski, J.~Y.~Lim, L.~C.~Kwek and B.-G.~Englert,
+Coherent Eavesdropping Attacks in Quantum Cryptography:
+Nonequivalence of Quantum and Classical Key Distillation,
+\href{https://arxiv.org/abs/quant-ph/0312172v1}{arXiv:quant-ph/0312172v1},
+20 December 2003.
+\bibitem{ABBBMM} A.~Ac\'in, J.~Bae, E.~Bagan, M.~Baig, Ll.~Masanes and
+R.~Mu\~noz-Tapia,
+Secrecy content of two-qubit states,
+\href{https://arxiv.org/abs/quant-ph/0411092v1}{arXiv:quant-ph/0411092v1},
+12 November 2004.
+\bibitem{HTB} T.~A.~Hahn, E.~Y.-Z.~Tan and P.~Brown,
+Bounds on Petz--R\'enyi Divergences and their Applications for
+Device-Independent Cryptography,
+\href{https://arxiv.org/abs/2408.12313v1}{arXiv:2408.12313v1},
+22 August 2024.
+\bibitem{Watrous} J.~Watrous, \emph{The Theory of Quantum Information},
+Cambridge University Press (2018).
+\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf}{Author-hosted text},
+Corollary~3.40, Eq.~(3.241).
+\end{thebibliography}
+\end{document}
