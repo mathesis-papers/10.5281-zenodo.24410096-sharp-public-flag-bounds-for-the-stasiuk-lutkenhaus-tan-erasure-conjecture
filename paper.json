@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24410096",
     "current_version": 3,
     "doi": "10.5281/zenodo.24410097",
+    "kind": "note",
     "lean_source": {
       "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
       "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S3/Quantum/Foundation/StasiukLutkenhausTanErrorStateErasureRefutation.lean"
@@ -55,10 +56,12 @@
     "title": "Sharp public-flag bounds for the Stasiuk–Lütkenhaus–Tan erasure conjecture",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-23T03:42:30.846414268Z",
         "revision": "3",
-        "version": 3
+        "version": 3,
+        "version_label": null
       }
     ],
     "work": "stasiuk-lutkenhaus-tan-error-state-erasure"
